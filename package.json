@@ -1,0 +1,48 @@
+{
+  "name": "@flowcheck/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for the FlowCheck API — Stripe + Plaid reconciliation in one API",
+  "keywords": [
+    "flowcheck",
+    "stripe",
+    "plaid",
+    "reconciliation",
+    "financial-api",
+    "bank-data",
+    "payouts"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eliaskress/flowcheck-sdk.git"
+  },
+  "homepage": "https://developer.usepopup.com",
+  "bugs": {
+    "url": "https://github.com/eliaskress/flowcheck-sdk/issues"
+  },
+  "author": "FlowCheck <hello@usepopup.com>",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0"
+  }
+}
