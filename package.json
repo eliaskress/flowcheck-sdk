@@ -1,6 +1,6 @@
 {
   "name": "@flowcheck/sdk",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "TypeScript SDK for the FlowCheck API — Stripe payouts, Shopify orders, and bank data in one API",
   "keywords": [
     "flowcheck",
