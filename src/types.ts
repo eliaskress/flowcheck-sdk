@@ -71,6 +71,10 @@ export interface PayoutReconciliation {
 
 export interface Payout {
   id: string;
+  source?: "stripe" | "shopify";
+  stripe_payout_id?: string | null;
+  shopify_order_id?: string | null;
+  shopify_order_name?: string | null;
   amount: number;
   net_amount?: number | null;
   fee_amount?: number | null;
@@ -188,6 +192,19 @@ export interface StripeConnectResult {
   permissions: string[];
 }
 
+export interface ShopifyConnectResult {
+  connected: boolean;
+  shop: string;
+  connected_at: string;
+}
+
+export interface UpgradeResult {
+  checkout_url: string;
+  plan: string;
+  credits: number;
+  price_monthly: string;
+}
+
 export interface PlaidLinkToken {
   link_token: string;
   expiration: string;
@@ -237,6 +254,7 @@ export interface PaginationParams {
 }
 
 export interface PayoutsParams extends PaginationParams {
+  source?: "stripe" | "shopify";
   status?: "paid" | "pending" | "in_transit" | "failed" | "canceled";
   from?: string;
   to?: string;

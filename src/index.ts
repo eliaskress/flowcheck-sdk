@@ -21,6 +21,8 @@ export type {
   AgentAlerts,
   Alert,
   StripeConnectResult,
+  ShopifyConnectResult,
+  UpgradeResult,
   PlaidLinkToken,
   PlaidExchangeResult,
   Webhook,

@@ -10,6 +10,8 @@ import type {
   AgentPosition,
   AgentAlerts,
   StripeConnectResult,
+  ShopifyConnectResult,
+  UpgradeResult,
   PlaidLinkToken,
   PlaidExchangeResult,
   Webhook,
@@ -65,7 +67,7 @@ export class FlowCheck {
 
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
-      "User-Agent": "@flowcheck/sdk/0.1.0",
+      "User-Agent": "@flowcheck/sdk/0.2.0",
     };
 
     if (!options?.noAuth) {
@@ -83,10 +85,15 @@ export class FlowCheck {
         string,
         unknown
       > | null;
+      const errors = errorBody && Array.isArray((errorBody as Record<string, unknown>).errors)
+        ? (errorBody as Record<string, unknown>).errors as Array<Record<string, unknown>>
+        : null;
       const detail =
-        errorBody && typeof errorBody.detail === "string"
-          ? errorBody.detail
-          : res.statusText;
+        errors && errors[0] && typeof errors[0].detail === "string"
+          ? errors[0].detail
+          : errorBody && typeof (errorBody as Record<string, unknown>).detail === "string"
+            ? (errorBody as Record<string, unknown>).detail as string
+            : res.statusText;
       const error = new Error(
         `FlowCheck API error ${res.status}: ${detail}`,
       );
@@ -199,6 +206,15 @@ export class FlowCheck {
     });
   }
 
+  async connectShopify(
+    shop: string,
+    accessToken: string,
+  ): Promise<ApiResponse<ShopifyConnectResult>> {
+    return this.request("POST", "/connect/shopify", {
+      body: { shop, access_token: accessToken },
+    });
+  }
+
   async createPlaidLinkToken(): Promise<ApiResponse<PlaidLinkToken>> {
     return this.request("POST", "/connect/plaid/link-token");
   }
@@ -230,6 +246,28 @@ export class FlowCheck {
     id: string,
   ): Promise<ApiResponse<{ deleted: boolean }>> {
     return this.request("DELETE", `/webhooks/${encodeURIComponent(id)}`);
+  }
+
+  // ── Billing ─────────────────────────────────────────────────────
+
+  async upgradePlan(
+    plan: "starter" | "growth" | "pro",
+  ): Promise<ApiResponse<UpgradeResult>> {
+    return this.request("POST", "/billing/upgrade", {
+      body: { plan },
+    });
+  }
+
+  async topUp(): Promise<
+    ApiResponse<{
+      credits_added: number;
+      credits_remaining: number;
+      amount_charged: number;
+      currency: string;
+      invoice_id: string;
+    }>
+  > {
+    return this.request("POST", "/billing/topup");
   }
 }
 

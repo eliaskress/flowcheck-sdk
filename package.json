@@ -1,10 +1,11 @@
 {
   "name": "@flowcheck/sdk",
-  "version": "0.1.0",
-  "description": "TypeScript SDK for the FlowCheck API — Stripe + Plaid reconciliation in one API",
+  "version": "0.2.1",
+  "description": "TypeScript SDK for the FlowCheck API — Stripe payouts, Shopify orders, and bank data in one API",
   "keywords": [
     "flowcheck",
     "stripe",
+    "shopify",
     "plaid",
     "reconciliation",
     "financial-api",
